@@ -1,0 +1,241 @@
+/* Fleet management controls */
+.fleet-editor-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.fleet-editor-card {
+  border: 1px solid var(--border, #303945);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.018);
+  padding: 17px;
+  display: grid;
+  gap: 16px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.fleet-editor-card:hover {
+  border-color: rgba(200, 214, 229, 0.35);
+  background: rgba(255, 255, 255, 0.032);
+  transform: translateY(-1px);
+}
+
+.fleet-card-heading,
+.fleet-card-identity {
+  display: flex;
+  align-items: center;
+}
+
+.fleet-card-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fleet-card-identity {
+  gap: 11px;
+  min-width: 0;
+}
+
+.fleet-card-identity > div:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.fleet-card-identity strong {
+  color: var(--text, #e8edf2);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.fleet-card-identity small {
+  color: var(--muted, #89929e);
+  font-size: 11px;
+}
+
+.fleet-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fleet-state > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fleet-state.available {
+  color: #9bc4ad;
+  background: rgba(104, 157, 126, 0.13);
+}
+
+.fleet-state.unavailable {
+  color: #d39a88;
+  background: rgba(185, 132, 115, 0.14);
+}
+
+.fleet-capacity-field,
+.fleet-availability {
+  display: grid;
+  gap: 8px;
+}
+
+.fleet-capacity-field > span,
+.fleet-availability > span {
+  color: var(--muted, #a0aab6);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fleet-capacity-input {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border, #303945);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.13);
+  padding: 0 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.fleet-capacity-input:focus-within {
+  border-color: #8ca2b9;
+  box-shadow: 0 0 0 3px rgba(140, 162, 185, 0.12);
+}
+
+.fleet-capacity-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text, #e8edf2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 10px 0;
+}
+
+.fleet-capacity-input input::-webkit-inner-spin-button,
+.fleet-capacity-input input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.fleet-capacity-input > span {
+  color: var(--muted, #89929e);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fleet-status-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fleet-status-option {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border, #303945);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #a0aab6);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.fleet-status-option:hover {
+  border-color: rgba(200, 214, 229, 0.42);
+  color: var(--text, #e8edf2);
+}
+
+.fleet-status-option.active {
+  border-color: rgba(129, 177, 148, 0.55);
+  background: rgba(104, 157, 126, 0.12);
+  color: #a6d0b8;
+}
+
+.fleet-status-option.inactive.active {
+  border-color: rgba(185, 132, 115, 0.62);
+  background: rgba(185, 132, 115, 0.13);
+  color: #dba493;
+}
+
+.fleet-save-button {
+  width: 100%;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(200, 214, 229, 0.28);
+  border-radius: 8px;
+  background: rgba(200, 214, 229, 0.10);
+  color: var(--text, #e8edf2);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.fleet-save-button:hover:not(:disabled) {
+  border-color: rgba(200, 214, 229, 0.55);
+  background: rgba(200, 214, 229, 0.17);
+  transform: translateY(-1px);
+}
+
+.fleet-save-button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+
+.fleet-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fleet-feedback.success {
+  border: 1px solid rgba(129, 177, 148, 0.24);
+  background: rgba(104, 157, 126, 0.09);
+  color: #a6d0b8;
+}
+
+@media (max-width: 520px) {
+  .fleet-editor-card {
+    padding: 14px;
+  }
+
+  .fleet-status-options {
+    grid-template-columns: 1fr;
+  }
+
+  .fleet-card-heading {
+    align-items: flex-start;
+  }
+}

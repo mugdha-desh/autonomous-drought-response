@@ -1,0 +1,431 @@
+/* SETTLEMENT SCENARIO EDITOR */
+
+.scenario-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.scenario-heading h2 {
+  margin: 5px 0 7px;
+}
+
+.scenario-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* RESET BUTTON */
+
+.reset-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 10px 14px;
+
+  background: #252e39;
+
+  color: var(--muted);
+
+  border: 1px solid #414d5b;
+  border-radius: 7px;
+
+  font-size: 11px;
+  font-weight: 550;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.reset-button:hover:not(:disabled) {
+  background: #393329;
+  border-color: var(--amber);
+  color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.reset-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.reset-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* SUCCESS FEEDBACK */
+
+.scenario-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding: 16px 20px;
+
+  color: #b9d5c4;
+
+  background: #23312c;
+
+  border: 1px solid #486453;
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  animation: scenario-appear 250ms ease;
+}
+
+.scenario-success svg {
+  flex-shrink: 0;
+}
+
+
+/* EDITING INDICATOR */
+
+.editing-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 7px 10px;
+
+  color: var(--amber);
+
+  background: #332e24;
+
+  border: 1px solid #63533a;
+  border-radius: 5px;
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.8px;
+}
+
+.editing-tag > span {
+  width: 7px;
+  height: 7px;
+
+  background: var(--amber);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 10px #e7b66a80;
+}
+
+
+/* REGISTER FOOTER */
+
+.scenario-register-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 22px;
+
+  color: var(--faint);
+
+  font-size: 11px;
+}
+
+.scenario-register-footer svg {
+  color: #71889f;
+}
+
+
+/* INPUT FIELDS */
+
+.scenario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  margin-top: 28px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border);
+}
+
+.scenario-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scenario-form label > span {
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.scenario-form label > small {
+  color: var(--faint);
+
+  font-size: 11px;
+}
+
+.scenario-form input,
+.scenario-form select {
+  width: 100%;
+
+  min-height: 48px;
+
+  padding: 12px 15px;
+
+  background: #111820;
+
+  color: var(--text);
+
+  border: 1px solid #465363;
+  border-radius: 8px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  font-variant-numeric: tabular-nums;
+
+  transition:
+    border 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.scenario-form input:hover,
+.scenario-form select:hover {
+  border-color: #71889f;
+}
+
+.scenario-form input:focus,
+.scenario-form select:focus {
+  background: #17212b;
+
+  border-color: var(--amber);
+
+  box-shadow: 0 0 0 3px #e7b66a18;
+}
+
+.scenario-form select {
+  cursor: pointer;
+
+  color-scheme: dark;
+}
+
+.scenario-form select option {
+  background: #202832;
+  color: var(--text);
+}
+
+.scenario-form input::-webkit-inner-spin-button,
+.scenario-form input::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
+
+
+/* WATER INPUT WITH UNIT */
+
+.water-input {
+  position: relative;
+}
+
+.water-input input {
+  padding-right: 50px;
+}
+
+.water-input > span {
+  position: absolute;
+
+  right: 16px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--amber);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  pointer-events: none;
+}
+
+
+/* LIVE PREVIEW */
+
+.live-preview {
+  margin-top: 25px;
+
+  padding: 19px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #24303c,
+      #202832
+    );
+
+  border: 1px solid #435264;
+  border-radius: 10px;
+
+  transition: border 180ms ease;
+}
+
+.live-preview:hover {
+  border-color: #71889f;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 17px;
+
+  color: var(--water);
+
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.preview-header svg {
+  color: var(--amber);
+}
+
+.live-preview > div:not(.preview-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid #3b4755;
+}
+
+.live-preview > div:not(.preview-header) > span {
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.live-preview > div:not(.preview-header) > strong {
+  font-size: 19px;
+
+  font-weight: 550;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.live-preview > small {
+  display: block;
+
+  margin-top: 15px;
+
+  color: var(--faint);
+
+  font-size: 10px;
+
+  line-height: 1.6;
+}
+
+.live-preview > p {
+  color: var(--terracotta);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* SAVE BUTTON */
+
+.scenario-save {
+  width: 100%;
+
+  margin-top: 20px;
+
+  justify-content: flex-start;
+
+  padding: 16px 18px;
+
+  font-size: 14px;
+}
+
+.scenario-save > svg:last-child {
+  margin-left: auto;
+}
+
+.scenario-save:hover:not(:disabled) {
+  box-shadow:
+    0 8px 25px #0005,
+    0 0 15px #c8d6e520;
+}
+
+
+/* DISCLAIMER */
+
+.scenario-footnote {
+  margin-top: 15px;
+
+  color: var(--faint);
+
+  font-size: 10px;
+
+  line-height: 1.6;
+}
+
+
+/* ANIMATION */
+
+@keyframes scenario-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+  .scenario-heading {
+    flex-wrap: wrap;
+  }
+
+  .scenario-form {
+    gap: 17px;
+  }
+
+  .live-preview {
+    padding: 15px;
+  }
+
+  .live-preview > div:not(.preview-header) > strong {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+langgraph
+ortools
+pandas
+numpy
+pytest
+python-dotenv
